@@ -1,14 +1,12 @@
 # In-Hand Clockwise Rotation of a Cylinder with a Multi-Fingered Hand
 
-Course project for **ROB-GY 6323 Reinforcement Learning and Optimal Control for Autonomous Systems**.
-
-Team: [Name 1], [Name 2], [Name 3]
+Team: Yunfei Quan, Yulong Wang, Zixuan Xu
 
 ## Overview
 
 This project controls a simulated robotic hand so that it rotates a cylinder, a stand-in for a plastic bottle, clockwise in the hand. The hand faces palm-down with the wrist fixed, and the cylinder is held only by the fingers. To keep the cylinder turning, the hand moves its fingers one at a time while the other fingers keep holding it. This is called finger gaiting.
 
-The controller is **MPPI (Model Predictive Path Integral control)**, a sampling-based model predictive controller. At every control step it simulates many random variations of the finger motion over a short horizon and scores each one with a cost function. It then takes a weighted average that favors the better ones, applies the first part of the result, and repeats. MPPI needs no gradients, which suits contact-rich manipulation, where contacts start and stop suddenly.
+The controller is **MPPI**, a sampling-based model predictive controller. At every control step it simulates many random variations of the finger motion over a short horizon and scores each one with a cost function. It then takes a weighted average that favors the better ones, applies the first part of the result, and repeats. MPPI needs no gradients, which suits contact-rich manipulation, where contacts start and stop suddenly.
 
 **Goal:** the cylinder turns at least 360° clockwise within 20 seconds without being dropped.
 
@@ -164,21 +162,3 @@ python scripts/plot_results.py results/
 | 1 | Scene and stable palm-down grasp (L0); MPPI running on the hinge scene |
 | 2 | L1 on the hinge; first rotation of the free cylinder |
 | 3 | L2 success rate, experiments, video and final report |
-
-## Status
-
-- [x] Project scope and success criteria agreed with the instructor
-- [x] Literature review
-- [x] Repository and environment set up; Allegro model loaded
-- [ ] Palm-down scene and stable grasp keyframe (L0)
-- [ ] MPPI on the hinge cylinder (L1)
-- [ ] MPPI on the free cylinder (L2)
-- [ ] Baseline comparison and ablations
-- [ ] Final report and video
-
-## References
-
-1. H. Qi, A. Kumar, R. Calandra, Y. Ma, J. Malik. *In-Hand Object Rotation via Rapid Motor Adaptation.* CoRL 2022.
-2. T. Howell, N. Gileadi, S. Tunyasuvunakool, K. Zakka, T. Erez, Y. Tassa. *Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo.* arXiv 2022.
-3. G. Williams, A. Aldrich, E. Theodorou. *Model Predictive Path Integral Control: From Theory to Parallel Computation.* JGCD 2017.
-4. MuJoCo and MuJoCo Menagerie, Google DeepMind.
