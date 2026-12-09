@@ -1,0 +1,16 @@
+tag,scene,planner,param,value,seed,success,cw_angle_deg,dropped,t_drop,omega_err,track_rmse_deg,ctrl_rate,plan_time,wall_time,file
+E2_horizon,hinge,mppi,mppi.horizon,0.2,0,False,310.86,False,nan,1.0514,131.66,3.706,0.0321,16.5,hinge_mppi_mppi-horizon-0.2_s0.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.2,1,True,420.23,False,nan,1.0403,73.86,3.744,0.0388,20.0,hinge_mppi_mppi-horizon-0.2_s1.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.2,2,True,519.61,False,nan,1.048,40.58,4.14,0.0424,21.8,hinge_mppi_mppi-horizon-0.2_s2.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.2,3,True,379.91,False,nan,1.0711,88.22,3.5,0.0365,18.8,hinge_mppi_mppi-horizon-0.2_s3.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.2,4,True,456.31,False,nan,1.0076,62.55,4.262,0.0458,23.5,hinge_mppi_mppi-horizon-0.2_s4.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.4,0,True,537.95,False,nan,0.6691,20.92,2.767,0.0926,46.9,hinge_mppi_mppi-horizon-0.4_s0.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.4,1,True,395.74,False,nan,0.6955,85.95,2.749,0.082,41.6,hinge_mppi_mppi-horizon-0.4_s1.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.4,2,True,447.28,False,nan,0.9265,60.53,2.816,0.0976,49.4,hinge_mppi_mppi-horizon-0.4_s2.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.4,3,True,509.27,False,nan,0.7547,31.21,2.773,0.0724,36.8,hinge_mppi_mppi-horizon-0.4_s3.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.4,4,True,473.72,False,nan,0.8688,39.34,2.94,0.0912,46.2,hinge_mppi_mppi-horizon-0.4_s4.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.6,0,True,418.57,False,nan,0.5863,77.98,2.576,0.1353,68.2,hinge_mppi_mppi-horizon-0.6_s0.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.6,1,False,347.81,False,nan,0.5434,104.21,2.372,0.1223,61.7,hinge_mppi_mppi-horizon-0.6_s1.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.6,2,True,541.58,False,nan,0.7565,32.08,2.435,0.1303,65.7,hinge_mppi_mppi-horizon-0.6_s2.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.6,3,True,399.92,False,nan,0.6357,60.99,2.425,0.0991,50.0,hinge_mppi_mppi-horizon-0.6_s3.npz
+E2_horizon,hinge,mppi,mppi.horizon,0.6,4,True,415.83,False,nan,0.6451,109.83,2.233,0.1179,59.4,hinge_mppi_mppi-horizon-0.6_s4.npz

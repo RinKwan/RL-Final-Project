@@ -1,0 +1,16 @@
+tag,scene,planner,param,value,seed,success,cw_angle_deg,dropped,t_drop,omega_err,track_rmse_deg,ctrl_rate,plan_time,wall_time,file
+E2_lambda,hinge,mppi,mppi.lambda,0.01,0,True,566.95,False,nan,1.0341,5.85,4.776,0.0909,46.1,hinge_mppi_mppi-lambda-0.01_s0.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.01,1,True,570.27,False,nan,0.8584,4.48,4.931,0.0938,47.5,hinge_mppi_mppi-lambda-0.01_s1.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.01,2,True,569.13,False,nan,0.9522,4.92,5.154,0.0814,41.2,hinge_mppi_mppi-lambda-0.01_s2.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.01,3,True,568.66,False,nan,0.9306,6.03,5.341,0.0952,48.2,hinge_mppi_mppi-lambda-0.01_s3.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.01,4,True,566.07,False,nan,0.8536,4.66,5.089,0.0977,49.5,hinge_mppi_mppi-lambda-0.01_s4.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.1,0,True,537.95,False,nan,0.6691,20.92,2.767,0.0988,50.1,hinge_mppi_mppi-lambda-0.1_s0.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.1,1,True,395.74,False,nan,0.6955,85.95,2.749,0.0932,47.2,hinge_mppi_mppi-lambda-0.1_s1.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.1,2,True,447.28,False,nan,0.9265,60.53,2.816,0.1036,52.5,hinge_mppi_mppi-lambda-0.1_s2.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.1,3,True,509.27,False,nan,0.7547,31.21,2.773,0.0732,37.1,hinge_mppi_mppi-lambda-0.1_s3.npz
+E2_lambda,hinge,mppi,mppi.lambda,0.1,4,True,473.72,False,nan,0.8688,39.34,2.94,0.0896,45.4,hinge_mppi_mppi-lambda-0.1_s4.npz
+E2_lambda,hinge,mppi,mppi.lambda,1.0,0,False,133.78,False,nan,0.7587,242.38,2.054,0.0714,36.2,hinge_mppi_mppi-lambda-1.0_s0.npz
+E2_lambda,hinge,mppi,mppi.lambda,1.0,1,False,171.0,False,nan,0.6821,222.65,2.049,0.0811,41.1,hinge_mppi_mppi-lambda-1.0_s1.npz
+E2_lambda,hinge,mppi,mppi.lambda,1.0,2,False,61.69,False,nan,0.6757,286.92,2.08,0.0687,34.9,hinge_mppi_mppi-lambda-1.0_s2.npz
+E2_lambda,hinge,mppi,mppi.lambda,1.0,3,False,85.22,False,nan,0.8164,247.67,1.998,0.0672,34.1,hinge_mppi_mppi-lambda-1.0_s3.npz
+E2_lambda,hinge,mppi,mppi.lambda,1.0,4,False,146.8,False,nan,0.6464,231.69,2.024,0.0855,43.3,hinge_mppi_mppi-lambda-1.0_s4.npz

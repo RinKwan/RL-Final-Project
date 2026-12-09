@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.venv/
+
+# Downloaded models (clone MuJoCo Menagerie yourself, see README)
+third_party/
+
+# Raw per-episode logs are large; summaries, tables and figures are kept
+results/**/*.npz
+results/l1_compare/
+
+# Keep only the final videos
+videos/*
+!videos/l1_mppi.mp4
+!videos/l2_v3.mp4

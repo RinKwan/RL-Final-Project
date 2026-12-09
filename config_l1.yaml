@@ -1,0 +1,82 @@
+# L1 (hinge) settings found by tuning on 2026-12-08: 502 deg in 20 s.
+#   python scripts/run_episode.py --scene hinge --config config_l1.yaml
+# All parameters in one place. Override from the command line, e.g.
+#   python scripts/run_episode.py --set mppi.samples=256 cost.omega_des=-0.3
+
+hand_xml: third_party/mujoco_menagerie/wonik_allegro/right_hand.xml
+grasp_file: results/grasp.json
+
+sim:
+  timestep: 0.005
+  integrator: implicitfast
+  cone: elliptic
+  impratio: 10
+  gravity: 9.81
+
+hand:
+  palm_height: 0.40     # m, palm origin above the floor
+  kp_scale: 1.0         # multiply the Allegro position-servo gains (raise if grasp slips)
+  force_scale: 1.0      # multiply actuator force limits
+
+cylinder:
+  shape: cylinder      # cylinder | box (square prism) | hexagon (hexagonal prism)
+  radius: 0.03         # cylinder radius; for prisms the distance from the axis to a face
+  half_height: 0.05
+  mass: 0.04
+  friction: [1.5, 0.005, 0.0001]
+  condim: 4
+  hinge_damping: 0.0005
+
+task:
+  duration: 20.0
+  drop_height: 0.03
+  drop_tilt_deg: 45
+
+mppi:
+  horizon: 0.4
+  knots: 4
+  samples: 128
+  sigma: 0.15
+  lambda: 0.1
+  normalize_cost: true
+  replan_interval: 0.04
+  iterations: 1         # MPPI iterations per replan
+  noise_mode: all      # all: perturb every joint; finger: each sample perturbs one finger
+  sigma_other: 0.0      # finger mode: noise on the joints of the other fingers (rad)
+  elite_frac: 0.1       # CEM: fraction of samples used to refit the distribution
+  std_min_frac: 0.2     # CEM: lower bound on the adapted std, as a fraction of sigma
+  nthread: 0            # 0 = all CPU cores
+
+cost:
+  omega_des: -0.5       # rad/s, negative = clockwise seen from above
+  w_rot: 0.0
+  w_pos: 1000.0
+  w_pos_z: 3000.0
+  pos_z_one_sided: false   # true: only penalize sliding down, allow pushing up against the palm
+  w_up: 20.0
+  w_contact: 10.0
+  n_contact: 2
+  contact_margin: 0.005  # allowed gap between fingertip pad and cylinder surface (m)
+  rot_one_sided: false   # true: only penalize rotating slower than omega_des
+  rot_mode: angle     # velocity: (w_z - w_des)^2 ; angle: track psi_ref(t) = psi0 + w_des*t
+  w_track: 10.0          # angle mode: weight on (psi - psi_ref)^2
+  lag_max: 0.5           # angle mode: max lag carried between replans (rad)
+  w_drop: 100.0
+  w_home: 0.3
+  w_smooth: 0.1
+  w_terminal: 0.5
+
+grasp_search:
+  alpha_f: [0.4, 0.5, 0.6, 0.7, 0.8, 0.9]  # finger flexion, fraction of joint range
+  alpha_th: [0.3, 0.5, 0.7]            # thumb flexion
+  alpha_th0: [0.75, 0.95]              # thumb opposition joint
+  offset_xy: [-0.01, 0.0, 0.01]        # cylinder centre offset from the fingertip centroid (m)
+  offset_z: [-0.01, 0.0, 0.01]
+  close_time: 0.5
+  settle_time: 0.3
+  hold_time: 2.0
+  perturb_sigma: 0.05     # rad, random control noise in the robustness test
+  perturb_mode: all      # all joints, or one finger at a time
+  perturb_interval: 0.04  # s, how often the noise changes (= MPPI replan interval)
+  perturb_time: 1.5       # s, 0 disables the robustness test
+  perturb_max_drift: 0.015  # m
