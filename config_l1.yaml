@@ -46,6 +46,8 @@ mppi:
   elite_frac: 0.1       # CEM: fraction of samples used to refit the distribution
   std_min_frac: 0.2     # CEM: lower bound on the adapted std, as a fraction of sigma
   nthread: 0            # 0 = all CPU cores
+  persistent_pool: true # keep one rollout thread pool for the whole episode (MuJoCo >= 3.3)
+  plan_timestep: null   # timestep of the planning model; null = plant timestep (0.005 s)
 
 cost:
   omega_des: -0.5       # rad/s, negative = clockwise seen from above

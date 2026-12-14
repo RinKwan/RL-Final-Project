@@ -1,0 +1,6 @@
+tag,scene,planner,param,value,seed,success,cw_angle_deg,dropped,t_drop,omega_err,track_rmse_deg,ctrl_rate,plan_time,plan_time_p95,deadline_miss,delay_mean,realtime,wall_time,file
+rt_default,hinge,mppi,,,0,False,246.78,False,nan,0.6259,179.7,1.251,0.0618,0.0716,1.0,0.0642,True,19.7,hinge_mppi_base-_s0.npz
+rt_default,hinge,mppi,,,1,False,288.37,False,nan,0.6434,164.46,1.115,0.0701,0.0843,1.0,0.0727,True,19.8,hinge_mppi_base-_s1.npz
+rt_default,hinge,mppi,,,2,False,212.28,False,nan,0.5504,188.4,1.282,0.0641,0.0782,1.0,0.0666,True,19.7,hinge_mppi_base-_s2.npz
+rt_default,hinge,mppi,,,3,False,265.48,False,nan,0.5243,153.62,1.197,0.0649,0.0811,1.0,0.0673,True,19.7,hinge_mppi_base-_s3.npz
+rt_default,hinge,mppi,,,4,False,265.2,False,nan,0.6161,161.46,1.231,0.0596,0.0685,1.0,0.062,True,19.6,hinge_mppi_base-_s4.npz

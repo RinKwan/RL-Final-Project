@@ -1,6 +1,10 @@
 # In-Hand Clockwise Rotation of a Cylinder with a Multi-Fingered Hand
 
+Course project for **ROB-GY 6323 Reinforcement Learning and Optimal Control for Autonomous Systems**.
+
 Team: Yunfei Quan, Yulong Wang, Zixuan Xu
+
+Final report: [`docs/Final_Report.pdf`](docs/Final_Report.pdf) · Slides: [`docs/Final_Presentation.pdf`](docs/Final_Presentation.pdf)
 
 A simulated Allegro hand, palm facing down with the wrist fixed, holds a cylinder (a stand-in for a plastic bottle) with its fingers. It rotates the cylinder clockwise about its vertical axis by finger gaiting: one finger at a time is lifted and repositioned while the others keep holding. The controller is **MPPI (Model Predictive Path Integral control)**, a sampling-based MPC that uses MuJoCo itself as the model. We compare it with **Predictive Sampling**.
 
@@ -14,7 +18,67 @@ A simulated Allegro hand, palm facing down with the wrist fixed, holds a cylinde
 
 Clockwise is seen from above, with world z pointing up, so ω_z < 0. A drop means the centre falls 3 cm below the grasp position, or the axis tilts more than 45°.
 
+## Installation
+
+```bash
+git clone https://github.com/RinKwan/RL-Final-Project.git
+cd RL-Final-Project
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+git clone --depth 1 https://github.com/google-deepmind/mujoco_menagerie.git third_party/mujoco_menagerie
+python -m pytest tests -q        # checks the MuJoCo-free parts (11 tests)
+```
+
+This needs MuJoCo 3.x (3.3 or newer, below 4.0). The code builds the scene with `mujoco.MjSpec` and uses `mujoco.rollout`.
+
+## Workflow
+
+Run these steps in order. Each step has a pass criterion.
+
+```bash
+# 0. Look at the palm-down hand (fingers open, no grasp yet). macOS: use mjpython.
+python scripts/view_scene.py --scene free --no-grasp
+
+# 1. Find a stable palm-down grasp; writes results/grasp.json. Takes about 1 min.
+python scripts/find_grasp.py
+
+# 2. L0: hold the grasp for 5 s without a controller. Pass: no drop, drift < 1 cm.
+python scripts/run_episode.py --scene free --planner none
+
+# 3. L1: rotate on the hinge. Pass: >= 360 deg in 20 s.
+python scripts/run_episode.py --scene hinge --planner mppi --video videos/l1_mppi.mp4
+
+# 4. L2: free cylinder; start slow, then speed up.
+python scripts/run_episode.py --scene free --planner mppi --set cost.omega_des=-0.3
+python scripts/run_episode.py --scene free --planner mppi --video videos/l2_mppi.mp4
+
+# 5. Experiments and figures
+python scripts/run_exp.py --scene free --planners mppi ps --seeds 10 --tag compare
+python scripts/run_exp.py --scene free --planners mppi --seeds 5 --sweep mppi.samples=32,64,128,256 --tag samples
+python scripts/run_exp.py --scene free --planners mppi --seeds 5 --sweep mppi.lambda=0.01,0.1,1 --tag lambda
+python scripts/run_exp.py --scene free --planners mppi --seeds 5 --sweep mppi.sigma=0.05,0.1,0.15,0.25 --tag sigma
+python scripts/run_exp.py --scene free --planners mppi --seeds 5 --sweep mppi.horizon=0.2,0.4,0.6 --tag horizon
+python scripts/plot_results.py results/compare      # angle_vs_time.png + markdown table
+python scripts/plot_results.py results/samples      # sweep plot
+```
+
+All parameters live in `config.yaml`. Any of them can be overridden with `--set key=value`, for example `--set mppi.samples=256 hand.kp_scale=2`. On a headless machine, set `MUJOCO_GL=egl` to record videos.
+
 ## Reproducing the Final Results
+
+The tuned settings are stored in two config files:
+
+- `config_l1.yaml`: hinge, which reached 502° in 20 s.
+- `config_l2.yaml`: free cylinder, palm down, with a stronger grip and finger-wise sampling.
+
+```bash
+python scripts/find_grasp.py                                    # L1 grasp -> results/grasp.json
+python scripts/run_episode.py --scene hinge --config config_l1.yaml --video videos/l1_mppi.mp4
+python scripts/run_all.py            # E1 methods, E2 sweeps, E3 shapes, E4 cost ablation (~2 h)
+python scripts/run_all.py --only E1 E3   # or split the groups across machines
+```
+
+`run_all.py` writes `results/<group>/summary.csv`, `table.md` and figures, and it skips runs that are already finished.
 
 | Group | Content |
 | --- | --- |
@@ -22,6 +86,28 @@ Clockwise is seen from above, with world z pointing up, so ω_z < 0. A drop mean
 | E2 | MPPI sweeps over samples M, temperature λ, noise σ, horizon H |
 | E3 | Generalization across objects, with MPPI and PS: cylinders of radius 2.5/3/3.5 cm, a square prism, a hexagonal prism |
 | E4 | Cost ablation: velocity instead of angle tracking, 3-finger contact, weak posture term, no contact term |
+
+## Repository Structure
+
+```
+config.yaml               all parameters (simulation, cylinder, MPPI, cost weights, grasp search)
+src/
+  geometry.py             quaternion helpers, palm-down rotation, distance to the cylinder axis
+  mppi_core.py            knot schedule, softmin weights, MPPI / Predictive Sampling update (no MuJoCo)
+  cost.py                 running cost for a batch of rollouts (no MuJoCo)
+  scene.py                builds the model with MjSpec: Menagerie Allegro, palm down, cylinder, sensors
+  env.py                  reset to the grasp, readouts (omega_z, tilt, drop, finger contacts)
+  planner.py              SamplingPlanner: mujoco.rollout + cost + MPPI/PS update, warm start
+  episode.py              closed-loop episode, metrics, optional video
+scripts/
+  view_scene.py           interactive viewer and actuator listing
+  find_grasp.py           automatic grasp search
+  run_episode.py          one episode (L0 / L1 / L2)
+  run_exp.py              planners (mppi / ps / cem) x seeds, parameter sweeps -> results/<tag>/summary.csv
+  run_all.py              all final experiments E1-E4 + figures
+  plot_results.py         figures and table for the report
+tests/test_core.py        unit tests for geometry, MPPI update and cost
+```
 
 ## Method
 
@@ -98,3 +184,15 @@ Videos: `videos/l1_mppi.mp4` (hinge, about 500° in 20 s) and `videos/l2_v3.mp4`
 2. T. Howell, N. Gileadi, S. Tunyasuvunakool, K. Zakka, T. Erez, Y. Tassa. *Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo.* arXiv 2022.
 3. G. Williams, A. Aldrich, E. Theodorou. *Model Predictive Path Integral Control: From Theory to Parallel Computation.* JGCD 2017.
 4. MuJoCo and MuJoCo Menagerie, Google DeepMind.
+
+## Real-time closed loop
+
+The planner can now run in real time. `scripts/profile_plan.py` shows where planning time goes
+(rollouts vs. cost) for several speed settings; `--realtime` makes the plant keep moving while the
+planner computes, so slow planning shows up as delay instead of being hidden.
+
+```bash
+python scripts/profile_plan.py --config config_l1.yaml
+python scripts/run_episode.py --scene hinge --config config_rt.yaml --realtime
+python scripts/run_exp.py --scene hinge --config config_rt.yaml --planners mppi ps cem --seeds 10 --realtime --tag rt_compare
+```

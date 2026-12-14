@@ -1,0 +1,11 @@
+tag,scene,planner,param,value,seed,success,cw_angle_deg,dropped,t_drop,omega_err,track_rmse_deg,ctrl_rate,plan_time,plan_time_p95,deadline_miss,delay_mean,realtime,wall_time,file
+rt_budget,hinge,mppi,mppi.samples,64,0,False,278.34,False,nan,0.8094,149.76,1.939,0.0181,0.0228,0.0,0.0205,True,9.6,hinge_mppi_mppi-samples-64_s0.npz
+rt_budget,hinge,mppi,mppi.samples,64,1,True,462.64,False,nan,0.8701,70.35,1.82,0.0176,0.0233,0.0,0.0203,True,9.3,hinge_mppi_mppi-samples-64_s1.npz
+rt_budget,hinge,mppi,mppi.samples,64,2,True,453.72,False,nan,0.7007,61.61,1.994,0.0206,0.028,0.0,0.0232,True,10.9,hinge_mppi_mppi-samples-64_s2.npz
+rt_budget,hinge,mppi,mppi.samples,64,3,True,470.06,False,nan,0.9109,66.39,1.711,0.0176,0.0229,0.0,0.0202,True,9.3,hinge_mppi_mppi-samples-64_s3.npz
+rt_budget,hinge,mppi,mppi.samples,64,4,True,443.91,False,nan,0.8121,76.64,1.565,0.0214,0.0287,0.0,0.0238,True,11.3,hinge_mppi_mppi-samples-64_s4.npz
+rt_budget,hinge,mppi,mppi.samples,128,0,False,309.7,False,nan,0.7284,163.08,1.192,0.0375,0.0462,0.379,0.04,True,18.2,hinge_mppi_mppi-samples-128_s0.npz
+rt_budget,hinge,mppi,mppi.samples,128,1,False,232.53,False,nan,0.6441,183.12,1.176,0.0453,0.0584,0.718,0.0476,True,19.1,hinge_mppi_mppi-samples-128_s1.npz
+rt_budget,hinge,mppi,mppi.samples,128,2,False,230.68,False,nan,0.6576,196.76,1.347,0.0389,0.0466,0.421,0.0414,True,18.7,hinge_mppi_mppi-samples-128_s2.npz
+rt_budget,hinge,mppi,mppi.samples,128,3,True,361.27,False,nan,0.6943,123.13,1.393,0.0325,0.0385,0.016,0.0349,True,16.7,hinge_mppi_mppi-samples-128_s3.npz
+rt_budget,hinge,mppi,mppi.samples,128,4,False,347.83,False,nan,0.7131,108.78,1.139,0.0335,0.0441,0.145,0.0361,True,16.9,hinge_mppi_mppi-samples-128_s4.npz

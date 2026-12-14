@@ -23,7 +23,8 @@ from src.episode import run_episode  # noqa: E402
 from src.planner import SamplingPlanner  # noqa: E402
 
 FIELDS = ["tag", "scene", "planner", "param", "value", "seed", "success", "cw_angle_deg", "dropped",
-          "t_drop", "omega_err", "track_rmse_deg", "ctrl_rate", "plan_time", "wall_time", "file"]
+          "t_drop", "omega_err", "track_rmse_deg", "ctrl_rate", "plan_time", "plan_time_p95", "deadline_miss", "delay_mean", "realtime",
+          "wall_time", "file"]
 
 
 def main():
@@ -37,6 +38,8 @@ def main():
     ap.add_argument("--label", default=None, help="name=value recorded in the summary, e.g. shape=box_r25")
     ap.add_argument("--config", default=None)
     ap.add_argument("--set", nargs="*", default=[])
+    ap.add_argument("--realtime", action="store_true",
+                    help="closed loop in real time: the plant keeps moving while the planner computes")
     args = ap.parse_args()
 
     settings = [(None, None)]
@@ -62,7 +65,7 @@ def main():
                 for seed in range(args.seeds):
                     t0 = time.time()
                     planner = SamplingPlanner(env, cfg["mppi"], cfg["cost"], mode=planner_name, seed=seed)
-                    log = run_episode(env, planner, duration, seed=seed)
+                    log = run_episode(env, planner, duration, seed=seed, realtime=args.realtime)
                     tagpart = f"{(key or lab_key or 'base').replace('.', '-')}-{val or lab_val}"
                     name = f"{args.scene}_{planner_name}_{tagpart}_s{seed}.npz"
                     np.savez(os.path.join(outdir, name), **log)
@@ -72,13 +75,19 @@ def main():
                                t_drop=log["t_drop"], omega_err=round(log.get("omega_err", np.nan), 4),
                                track_rmse_deg=round(log.get("track_rmse_deg", np.nan), 2),
                                ctrl_rate=round(log.get("ctrl_rate", np.nan), 3),
-                               plan_time=round(log["plan_time"], 4), wall_time=round(log["wall_time"], 1),
+                               plan_time=round(log["plan_time"], 4),
+                               plan_time_p95=round(log["plan_time_p95"], 4),
+                               deadline_miss=round(log["deadline_miss"], 3),
+                               delay_mean=round(log["delay_mean"], 4), realtime=args.realtime,
+                               wall_time=round(log["wall_time"], 1),
                                file=name)
                     w.writerow(row)
                     fcsv.flush()
                     print(f"[{key or lab_key or 'base'}={val or lab_val or '-'}] {planner_name} seed {seed}: "
                           f"{log['cw_angle_deg']:.0f} deg, dropped={log['dropped']}, "
-                          f"success={log['success']} ({time.time() - t0:.0f}s)", flush=True)
+                          f"success={log['success']}, plan {1000 * log['plan_time']:.0f} ms "
+                          f"(p95 {1000 * log['plan_time_p95']:.0f}), missed {100 * log['deadline_miss']:.0f}% "
+                          f"({time.time() - t0:.0f}s)", flush=True)
     print(f"results in {outdir}")
 
 

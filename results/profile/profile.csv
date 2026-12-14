@@ -1,0 +1,8 @@
+setting,samples,plan_timestep,persistent_pool,plan_ms,p95_ms,rollout_ms,cost_ms,deadline_miss,angle_deg
+"A  M=128, new threads every replan",128,0.005,False,68.1,82.2,55.3,9.3,1.0,74.9
+"B  M=128, persistent thread pool",128,0.005,True,65.1,73.9,52.4,9.1,1.0,74.9
+"C  M=128, pool, plan step 10 ms",128,0.01,True,31.8,37.3,27.7,2.9,0.013,57.9
+"D  M=64,  pool",64,0.005,True,30.3,35.1,26.4,2.8,0.013,83.8
+"E  M=64,  pool, plan step 10 ms",64,0.01,True,16.7,19.5,14.9,1.4,0.0,71.1
+"F  M=32,  pool",32,0.005,True,17.1,21.8,15.3,1.4,0.0,82.6
+"G  M=32,  pool, plan step 10 ms",32,0.01,True,7.7,9.0,6.6,0.7,0.0,77.1
