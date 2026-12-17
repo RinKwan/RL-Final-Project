@@ -1,10 +1,6 @@
 # In-Hand Clockwise Rotation of a Cylinder with a Multi-Fingered Hand
 
-Course project for **ROB-GY 6323 Reinforcement Learning and Optimal Control for Autonomous Systems**.
-
 Team: Yunfei Quan, Yulong Wang, Zixuan Xu
-
-Final report: [`docs/Final_Report.pdf`](docs/Final_Report.pdf) · Slides: [`docs/Final_Presentation.pdf`](docs/Final_Presentation.pdf)
 
 A simulated Allegro hand, palm facing down with the wrist fixed, holds a cylinder (a stand-in for a plastic bottle) with its fingers. It rotates the cylinder clockwise about its vertical axis by finger gaiting: one finger at a time is lifted and repositioned while the others keep holding. The controller is **MPPI (Model Predictive Path Integral control)**, a sampling-based MPC that uses MuJoCo itself as the model. We compare it with **Predictive Sampling**.
 
@@ -178,13 +174,6 @@ Raw tables and figures are in `results/<group>/` (`summary.csv`, `table.md`, `*.
 
 Videos: `videos/l1_mppi.mp4` (hinge, about 500° in 20 s) and `videos/l2_v3.mp4` (free cylinder: it holds about 10 s and then drops).
 
-## References
-
-1. H. Qi, A. Kumar, R. Calandra, Y. Ma, J. Malik. *In-Hand Object Rotation via Rapid Motor Adaptation.* CoRL 2022.
-2. T. Howell, N. Gileadi, S. Tunyasuvunakool, K. Zakka, T. Erez, Y. Tassa. *Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo.* arXiv 2022.
-3. G. Williams, A. Aldrich, E. Theodorou. *Model Predictive Path Integral Control: From Theory to Parallel Computation.* JGCD 2017.
-4. MuJoCo and MuJoCo Menagerie, Google DeepMind.
-
 ## Real-time closed loop
 
 The planner can now run in real time. `scripts/profile_plan.py` shows where planning time goes
@@ -196,3 +185,10 @@ python scripts/profile_plan.py --config config_l1.yaml
 python scripts/run_episode.py --scene hinge --config config_rt.yaml --realtime
 python scripts/run_exp.py --scene hinge --config config_rt.yaml --planners mppi ps cem --seeds 10 --realtime --tag rt_compare
 ```
+
+## References
+
+1. H. Qi, A. Kumar, R. Calandra, Y. Ma, J. Malik. *In-Hand Object Rotation via Rapid Motor Adaptation.* CoRL 2022.
+2. T. Howell, N. Gileadi, S. Tunyasuvunakool, K. Zakka, T. Erez, Y. Tassa. *Predictive Sampling: Real-time Behaviour Synthesis with MuJoCo.* arXiv 2022.
+3. G. Williams, A. Aldrich, E. Theodorou. *Model Predictive Path Integral Control: From Theory to Parallel Computation.* JGCD 2017.
+4. MuJoCo and MuJoCo Menagerie, Google DeepMind.
